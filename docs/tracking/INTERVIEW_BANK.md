@@ -1,0 +1,137 @@
+# SentinelLicense — Enterprise .NET & Distributed Systems Interview Bank (90 Q&As)
+
+> **Purpose**: Accumulate 3 production-grounded Senior/Staff .NET & Distributed Systems interview questions per working day (`30 Days × 3 = 90 Q&As`), anchored directly to architectural trade-offs built and verified in **SentinelLicense**.  
+> **Completion**: `3 / 90 Questions Logged` | `3 / 90 Answered`
+
+---
+
+## Coverage Index by Week
+
+| Week | Focus Domain | Target Questions | Logged | Answered |
+| :---: | :--- | :---: | :---: | :---: |
+| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `3 / 15` | `3 / 15` |
+| **Week 2** | JWT & Refresh Rotation, Multi-Tenant Isolation, Custom Auth Handlers, SQL Concurrency & Dapper | Q16 – Q30 (Days 06–10) | `0 / 15` | `0 / 15` |
+| **Week 3** | Redis Cache-Aside, Rate Limiting, RabbitMQ/MassTransit, Transactional Outbox, Idempotency & Background Workers | Q31 – Q45 (Days 11–15) | `0 / 15` | `0 / 15` |
+| **Week 4** | SignalR Scale-Out (Redis Backplane), High-Concurrency `Task` Simulation, Real-Time Web UX & E2E Stability | Q46 – Q60 (Days 16–20) | `0 / 15` | `0 / 15` |
+| **Week 5** | Unit Testing Boundaries, Testcontainers, OpenTelemetry Distributed Tracing, `k6` + `EXPLAIN ANALYZE` & OWASP API | Q61 – Q75 (Days 21–25) | `0 / 15` | `0 / 15` |
+| **Week 6** | Chiseled Containers, Reverse Proxies, CI/CD Pipelines, Zero-Downtime Ops & System Design Defense | Q76 – Q90 (Days 26–30) | `0 / 15` | `0 / 15` |
+
+---
+
+## Week 1 — Architectural Foundation, Docker Infrastructure & Data Layer (Q01–Q15)
+
+### Day 01 — System Design, Domain Model & Environment Verification (Q01–Q03)
+
+- **Q01 (PostgreSQL Storage Internals & `UUIDv7` Primary Keys)**: In SentinelLicense, `TelemetryEvents` and `LicenseSessions` sustain continuous high-frequency `INSERT` traffic across tenants. Explain at the PostgreSQL storage-engine level (`shared_buffers`, B-Tree leaf page splits, fill factor, and `full_page_writes` WAL amplification) why `Guid.NewGuid()` (`UUIDv4`) degrades write throughput once indexes outgrow RAM, how `.NET 10` `Guid.CreateVersion7()` (`UUIDv7`) solves this without the IDOR/enumeration and pre-commit round-trip drawbacks of `BIGINT IDENTITY`, and what minor timestamp-leakage trade-off `UUIDv7` introduces.
+  - **My Answer**: `UUIDv4` rastgele üretildiği için yeni kayıtlar B-Tree indeksinin ortalarına düşer, sayfa bölünmelerine (page split) ve alan israfına yol açar. `BIGINT` sıralıdır ama saldırganın sonraki kaydı tahmin etmesine (IDOR) izin verir. `UUIDv7` ilk bitlerinde zaman damgası tuttuğu için kayıtlar indeksin en sonuna sıralı eklenir; kalan rastgele bitler güvenliği sağlar ve dışarıya yalnızca kritik olmayan oluşturulma zamanı sızar.
+- **Q02 (Modular Monolith ACID Seat Locking & Sweeper/Heartbeat Race)**: Walk through why keeping `Licenses` and `LicenseSessions` inside a Modular Monolith with a single PostgreSQL ACID boundary beats a Microservice Saga for concurrent seat enforcement (`MaxConcurrentSeats`), and explain the exact failure mode that occurs if a late `Heartbeat` (`t ≈ 90s`), `StaleSessionSweeperService`, and a delayed `/release` collide concurrently—how do our SQL predicates, partial unique index, and `CHECK` constraints make double-decrement or seat over-allocation impossible?
+  - **My Answer**: Race condition anında fazladan koltuk tahsisini (oversubscription) önlemek için Modüler Monolit'te tek PostgreSQL satır kilidi ve atomik güncelleme kullanılır; kilitsiz ayrık servislerde iki istek aynı anda boş koltuk görüp kotayı aşardı. Sweeper ve geciken `Release`/`Heartbeat` yarışında ise `WHERE "Status" = 'Active'` kontrolü sayesinde işlem yalnızca oturum aktifse uygulanır, böylece koltuk sayacı asla iki kez düşürülmez.
+- **Q03 (Shared-DB Multi-Tenancy, Bootstrap System Tenant & BOLA Masking)**: Why did we choose a Shared Database + non-nullable `TenantId` (backed by a Bootstrap System Tenant) over Database-per-Tenant for SentinelLicense's Npgsql + EF Core 10 + Dapper hybrid stack? Specifically, what breaks in connection pooling and SQL `UNIQUE` constraints if `TenantId` were nullable or split across per-tenant DBs, and why must cross-tenant resource lookups return `404 Not Found` instead of `403 Forbidden`?
+  - **My Answer**: Nullable `TenantId` SQL'deki `NULL` davranışı yüzünden `UNIQUE` kısıtlarını deler; Bootstrap System Tenant ile tüm satırlar `NOT NULL TenantId` taşır ve tüm müşteriler tek bir Npgsql bağlantı havuzunu paylaşır. Başka tenant'a ait kayıtlarda `403` dönmek kaydın varlığını ifşa edeceği (existence oracle) için `404 Not Found` dönülür.
+
+### Day 02 — Clean Architecture Skeleton & Docker Infrastructure (Q04–Q06)
+*Pending Day 02 completion (`"Gün 2'yi kapat"`).*
+
+### Day 03 — Domain Entities, EF Core 10 & Migration Strategy (Q07–Q09)
+*Pending Day 03 completion (`"Gün 3'ü kapat"`).*
+
+### Day 04 — API Pipeline, Custom CQRS Dispatcher, Validation & Logging (Q10–Q12)
+*Pending Day 04 completion (`"Gün 4'ü kapat"`).*
+
+### Day 05 — First Vertical Slice & Week 1 Review (Q13–Q15)
+*Pending Day 05 completion (`"Gün 5'i kapat"`).*
+
+---
+
+## Week 2 — Security, Multi-Tenancy, Concurrent Seat Lock & Dapper (Q16–Q30)
+
+### Day 06 — JWT Authentication, Refresh Token Rotation & RBAC (Q16–Q18)
+*Pending Day 06 completion (`"Gün 6'yı kapat"`).*
+
+### Day 07 — Multi-Tenancy Isolation (Global Query Filters) (Q19–Q21)
+*Pending Day 07 completion (`"Gün 7'yi kapat"`).*
+
+### Day 08 — Device Authentication (Custom API Key Auth) & Lifecycle (Q22–Q24)
+*Pending Day 08 completion (`"Gün 8'i kapat"`).*
+
+### Day 09 — License Lease, Heartbeat & Concurrent Seat Lock (Q25–Q27)
+*Pending Day 09 completion (`"Gün 9'u kapat"`).*
+
+### Day 10 — Hybrid Data Access: High-Performance Reporting with Dapper (Q28–Q30)
+*Pending Day 10 completion (`"Gün 10'u kapat"`).*
+
+---
+
+## Week 3 — Distributed Systems, Redis, RabbitMQ, Outbox & Background Services (Q31–Q45)
+
+### Day 11 — Redis Cache-Aside & Per-Tenant / Per-Device Rate Limiting (Q31–Q33)
+*Pending Day 11 completion (`"Gün 11'i kapat"`).*
+
+### Day 12 — RabbitMQ + MassTransit & Transactional Outbox Pattern (Q34–Q36)
+*Pending Day 12 completion (`"Gün 12'yi kapat"`).*
+
+### Day 13 — Async Telemetry Ingestion, Idempotency & Dead-Letter Queue (Q37–Q39)
+*Pending Day 13 completion (`"Gün 13'ü kapat"`).*
+
+### Day 14 — Background Services: Stale Session Sweeper (Q40–Q42)
+*Pending Day 14 completion (`"Gün 14'ü kapat"`).*
+
+### Day 15 — Resilience, Graceful Degradation & Week 3 Chaos Testing (Q43–Q45)
+*Pending Day 15 completion (`"Gün 15'i kapat"`).*
+
+---
+
+## Week 4 — Real-Time Streaming (SignalR), Device Simulator & Live Dashboard (Q46–Q60)
+
+### Day 16 — SignalR Hub & Redis Backplane (Q46–Q48)
+*Pending Day 16 completion (`"Gün 16'yı kapat"`).*
+
+### Day 17 — C# Device Simulator (`Sentinel.Simulator`) (Q49–Q51)
+*Pending Day 17 completion (`"Gün 17'yi kapat"`).*
+
+### Day 18 — Live Admin Dashboard (Core Skeleton & Auth) (Q52–Q54)
+*Pending Day 18 completion (`"Gün 18'i kapat"`).*
+
+### Day 19 — Dashboard Live Telemetry Stream & Admin Actions (Q55–Q57)
+*Pending Day 19 completion (`"Gün 19'u kapat"`).*
+
+### Day 20 — End-to-End Live System Integration & Week 4 Review (Q58–Q60)
+*Pending Day 20 completion (`"Gün 20'yi kapat"`).*
+
+---
+
+## Week 5 — Enterprise Quality: Testcontainers, OpenTelemetry, k6 & SQL Optimization (Q61–Q75)
+
+### Day 21 — Unit Tests (Domain & Application Layers) (Q61–Q63)
+*Pending Day 21 completion (`"Gün 21'i kapat"`).*
+
+### Day 22 — Integration Tests with Real Infrastructure (Testcontainers) (Q64–Q66)
+*Pending Day 22 completion (`"Gün 22'yi kapat"`).*
+
+### Day 23 — Observability (OpenTelemetry) & Health Checks (Q67–Q69)
+*Pending Day 23 completion (`"Gün 23'ü kapat"`).*
+
+### Day 24 — k6 Load Testing & PostgreSQL `EXPLAIN ANALYZE` Optimization (Q70–Q72)
+*Pending Day 24 completion (`"Gün 24'ü kapat"`).*
+
+### Day 25 — Security Audit (OWASP API Top 10) & Code Quality Sweep (Q73–Q75)
+*Pending Day 25 completion (`"Gün 25'i kapat"`).*
+
+---
+
+## Week 6 — CI/CD, Cloud Production Release, Portfolio Packaging & Career Launch (Q76–Q90)
+
+### Day 26 — Production Dockerization & Reverse Proxy (Q76–Q78)
+*Pending Day 26 completion (`"Gün 26'yı kapat"`).*
+
+### Day 27 — GitHub Actions CI/CD Pipeline (Q79–Q81)
+*Pending Day 27 completion (`"Gün 27'yi kapat"`).*
+
+### Day 28 — Live Cloud Deployment (Production Release) (Q82–Q84)
+*Pending Day 28 completion (`"Gün 28'i kapat"`).*
+
+### Day 29 — Flagship README, Architecture Diagrams & English Demo Video (Q85–Q87)
+*Pending Day 29 completion (`"Gün 29'u kapat"`).*
+
+### Day 30 — CV & LinkedIn Repositioning & Final System Design Mock Defense (Q88–Q90)
+*Pending Day 30 completion (`"Gün 30'u kapat"`).*
