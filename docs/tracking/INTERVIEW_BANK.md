@@ -1,7 +1,7 @@
 # SentinelLicense — Enterprise .NET & Distributed Systems Interview Bank (90 Q&As)
 
 > **Purpose**: Accumulate 3 production-grounded Senior/Staff .NET & Distributed Systems interview questions per working day (`30 Days × 3 = 90 Q&As`), anchored directly to architectural trade-offs built and verified in **SentinelLicense**.  
-> **Completion**: `3 / 90 Questions Logged` | `3 / 90 Answered`
+> **Completion**: `6 / 90 Questions Logged` | `6 / 90 Answered`
 
 ---
 
@@ -9,7 +9,7 @@
 
 | Week | Focus Domain | Target Questions | Logged | Answered |
 | :---: | :--- | :---: | :---: | :---: |
-| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `3 / 15` | `3 / 15` |
+| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `6 / 15` | `6 / 15` |
 | **Week 2** | JWT & Refresh Rotation, Multi-Tenant Isolation, Custom Auth Handlers, SQL Concurrency & Dapper | Q16 – Q30 (Days 06–10) | `0 / 15` | `0 / 15` |
 | **Week 3** | Redis Cache-Aside, Rate Limiting, RabbitMQ/MassTransit, Transactional Outbox, Idempotency & Background Workers | Q31 – Q45 (Days 11–15) | `0 / 15` | `0 / 15` |
 | **Week 4** | SignalR Scale-Out (Redis Backplane), High-Concurrency `Task` Simulation, Real-Time Web UX & E2E Stability | Q46 – Q60 (Days 16–20) | `0 / 15` | `0 / 15` |
@@ -30,7 +30,13 @@
   - **My Answer**: Nullable `TenantId` SQL'deki `NULL` davranışı yüzünden `UNIQUE` kısıtlarını deler; Bootstrap System Tenant ile tüm satırlar `NOT NULL TenantId` taşır ve tüm müşteriler tek bir Npgsql bağlantı havuzunu paylaşır. Başka tenant'a ait kayıtlarda `403` dönmek kaydın varlığını ifşa edeceği (existence oracle) için `404 Not Found` dönülür.
 
 ### Day 02 — Clean Architecture Skeleton & Docker Infrastructure (Q04–Q06)
-*Pending Day 02 completion (`"Gün 2'yi kapat"`).*
+
+- **Q04 (Clean Architecture Assembly DAG & Reflection Boundary Tests)**: Why did we split SentinelLicense into 4 separate compiled `.csproj` assemblies (`Domain`, `Application`, `Infrastructure`, `Api`) instead of folders inside a single project, why does `Application` define `interface` ports implemented by `Infrastructure` (Dependency Inversion), and why did we still need a Reflection unit test (`CleanArchitectureDependencyTests`) on top of MSBuild project references?
+  - **My Answer**: Katmanları ayırıp bağımlılıkları azaltmak için 4 ayrı derlenen projeye böldük; iç katman üst katmanı bilmediği için proje büyüdükçe spagettiye dönmez. MSBuild döngüsel proje referanslarını engellese de `Domain` katmanına yanlışlıkla dış NuGet paketi eklenmesini durduramaz; Reflection testi bunu otomatik yakalar.
+- **Q05 (Central Package Management & `tr-TR` Globalization Analyzers)**: In enterprise .NET repositories with 6+ projects, what real production bugs do `Directory.Packages.props` (`CentralPackageTransitivePinningEnabled`) and `Directory.Build.props` (`TreatWarningsAsErrors` + `CA1304/CA1311` globalization rules) prevent—especially when developing on a `tr-TR` locale machine and deploying to Linux (`en-US` / invariant) containers?
+  - **My Answer**: Paket versiyonlarını ve derleyici kurallarını her projede tekrarlamak yerine en tepede tek merkezden yöneterek versiyon uyumsuzluklarını engeller. Sıfır uyarı ve kültür kuralları (`CA1304`) ise Türkçe Windows ile Linux konteynerler arasındaki büyük/küçük harf (`I/ı`) farklarından doğacak hataları derleme anında yakalayarak her ortamda sorunsuz çalışmayı sağlar.
+- **Q06 (Container `Up` vs `Healthy` Readiness & Redis Persistence)**: In `docker-compose.yml`, why is container status `Up` (Running) NOT the same as `Healthy` for PostgreSQL, Redis, RabbitMQ, and Seq (what happens if an API runs migrations the millisecond a Postgres container starts before `pg_isready` passes?), and why did Redis require both `--appendonly yes` AND a Docker named volume to survive our container-restart break-test?
+  - **My Answer**: `Up` yalnızca işletim sisteminin konteyner sürecini başlattığını gösterir; DB'nin veri kabul etmeye hazır olduğunu doğrulamaz. DB veri kabul edebilir duruma geçince `Healthy` olur; öncesinde bağlanmaya çalışan API bağlantı hatası alır. Redis veriyi RAM'de tuttuğu için `--appendonly yes` (AOF) ile her saniye diske yazdırılır ve `Named Volume` ile ana bilgisayardaki kalıcı disk alanına bağlandığından konteyner silinse bile veri korunur.
 
 ### Day 03 — Domain Entities, EF Core 10 & Migration Strategy (Q07–Q09)
 *Pending Day 03 completion (`"Gün 3'ü kapat"`).*

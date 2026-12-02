@@ -6,7 +6,7 @@
 | **Day Number** | `Day 01 / 30` (`Week 1`) |
 | **Hours Spent** | `5.0 hrs` |
 | **Milestone / Tag** | `—` *(Target: `v0.1.0` on Day 05)* |
-| **Commit** | *Pending commit* — `docs: initial system design and ADR-0001` |
+| **Commit** | `a6e9f5d` — `docs: initial system design and ADR-0001` |
 
 ---
 

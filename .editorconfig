@@ -1,0 +1,34 @@
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,props,targets,csproj,sln}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+# File-scoped namespaces across the solution
+csharp_style_namespace_declarations = file_scoped:warning
+
+# Hard guardrails against tr-TR / culture-dependent string & char bugs (Day 01 carry-over)
+dotnet_diagnostic.CA1304.severity = error
+dotnet_diagnostic.CA1305.severity = warning
+dotnet_diagnostic.CA1307.severity = error
+dotnet_diagnostic.CA1309.severity = error
+dotnet_diagnostic.CA1310.severity = error
+dotnet_diagnostic.CA1311.severity = error
+
+# Async & CancellationToken hygiene
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.CA2016.severity = error
+
+[tests/**/*.cs]
+# Allow descriptive underscore naming in xUnit test methods (Method_State_ExpectedBehavior)
+dotnet_diagnostic.CA1707.severity = none

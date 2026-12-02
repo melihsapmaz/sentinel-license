@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Clean Architecture Invariant:
+    Sentinel.Domain MUST remain 100% pure C# (.NET 10 BCL only).
+    Zero ProjectReferences and zero external PackageReferences are permitted here.
+  -->
+</Project>

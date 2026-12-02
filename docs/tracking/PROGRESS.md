@@ -7,9 +7,9 @@
 
 ## Overall Completion
 
-`[█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 1/30 Days (3.3%)`
+`[██░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 2/30 Days (6.7%)`
 
-- **Current Phase**: Day 01 Completed — Ready for Day 02 (Clean Architecture Skeleton & Docker Infra)
+- **Current Phase**: Day 02 Completed — Ready for Day 03 (Domain Entities, EF Core 10 & Migration Strategy)
 - **Active Release Target**: `v0.1.0` (Week 1)
 - **Last Updated**: 2026-12-02
 
@@ -33,7 +33,7 @@
 | Day | Week | Title | Status | Date | Key Deliverable | Report Link |
 | :---: | :---: | :--- | :---: | :---: | :--- | :---: |
 | 01 | W1 | System Design, Domain Model & Environment Verification | ✅ | 2026-12-02 | `docs/SYSTEM_DESIGN.md` & `ADR-0001` | [DAY-01-REPORT.md](./daily/DAY-01-REPORT.md) |
-| 02 | W1 | Clean Architecture Skeleton & Docker Infrastructure | ⬜ | — | `SentinelLicense.sln`, CPM props & healthy `docker-compose.yml` | — |
+| 02 | W1 | Clean Architecture Skeleton & Docker Infrastructure | ✅ | 2026-12-02 | `SentinelLicense.sln`, CPM props & healthy `docker-compose.yml` | [DAY-02-REPORT.md](./daily/DAY-02-REPORT.md) |
 | 03 | W1 | Domain Entities, EF Core 10 & Migration Strategy | ⬜ | — | 6 UUIDv7 entities, `xmin` concurrency, composite indexes & `InitialCreate` | — |
 | 04 | W1 | API Pipeline, Custom CQRS Dispatcher, Validation & Logging | ⬜ | — | License-free CQRS pipeline, RFC 7807 `ProblemDetails`, Serilog + Seq + Scalar | — |
 | 05 | W1 | First Vertical Slice (Tenant & License Management) & W1 Review | ⬜ | — | `/api/v1/tenants` & `/api/v1/licenses`, crypto keygen, `v0.1.0` tag | — |
@@ -69,4 +69,5 @@
 
 | Day | Date | Commit Hash | Commit Summary / Tag |
 | :---: | :---: | :---: | :--- |
-| 01 | 2026-12-02 | *Pending commit* | `docs: initial system design and ADR-0001` |
+| 01 | 2026-12-02 | `a6e9f5d` | `docs: initial system design and ADR-0001` |
+| 02 | 2026-12-02 | *Pending commit* | `chore: scaffold clean architecture solution and docker infrastructure` |
