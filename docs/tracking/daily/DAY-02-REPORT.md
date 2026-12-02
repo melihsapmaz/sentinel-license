@@ -6,7 +6,7 @@
 | **Day Number** | `Day 02 / 30` (`Week 1`) |
 | **Hours Spent** | `5.0 hrs` |
 | **Milestone / Tag** | `—` *(Target: `v0.1.0` on Day 05)* |
-| **Commit** | *Pending commit* — `chore: scaffold clean architecture solution and docker infrastructure` |
+| **Commit** | `3d086f7` — `chore: scaffold clean architecture solution and docker infrastructure` |
 
 ---
 

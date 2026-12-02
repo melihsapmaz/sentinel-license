@@ -1,7 +1,7 @@
 # SentinelLicense — Enterprise .NET & Distributed Systems Interview Bank (90 Q&As)
 
 > **Purpose**: Accumulate 3 production-grounded Senior/Staff .NET & Distributed Systems interview questions per working day (`30 Days × 3 = 90 Q&As`), anchored directly to architectural trade-offs built and verified in **SentinelLicense**.  
-> **Completion**: `6 / 90 Questions Logged` | `6 / 90 Answered`
+> **Completion**: `9 / 90 Questions Logged` | `9 / 90 Answered`
 
 ---
 
@@ -9,7 +9,7 @@
 
 | Week | Focus Domain | Target Questions | Logged | Answered |
 | :---: | :--- | :---: | :---: | :---: |
-| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `6 / 15` | `6 / 15` |
+| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `9 / 15` | `9 / 15` |
 | **Week 2** | JWT & Refresh Rotation, Multi-Tenant Isolation, Custom Auth Handlers, SQL Concurrency & Dapper | Q16 – Q30 (Days 06–10) | `0 / 15` | `0 / 15` |
 | **Week 3** | Redis Cache-Aside, Rate Limiting, RabbitMQ/MassTransit, Transactional Outbox, Idempotency & Background Workers | Q31 – Q45 (Days 11–15) | `0 / 15` | `0 / 15` |
 | **Week 4** | SignalR Scale-Out (Redis Backplane), High-Concurrency `Task` Simulation, Real-Time Web UX & E2E Stability | Q46 – Q60 (Days 16–20) | `0 / 15` | `0 / 15` |
@@ -39,7 +39,13 @@
   - **My Answer**: `Up` yalnızca işletim sisteminin konteyner sürecini başlattığını gösterir; DB'nin veri kabul etmeye hazır olduğunu doğrulamaz. DB veri kabul edebilir duruma geçince `Healthy` olur; öncesinde bağlanmaya çalışan API bağlantı hatası alır. Redis veriyi RAM'de tuttuğu için `--appendonly yes` (AOF) ile her saniye diske yazdırılır ve `Named Volume` ile ana bilgisayardaki kalıcı disk alanına bağlandığından konteyner silinse bile veri korunur.
 
 ### Day 03 — Domain Entities, EF Core 10 & Migration Strategy (Q07–Q09)
-*Pending Day 03 completion (`"Gün 3'ü kapat"`).*
+
+- **Q07 (Rich Domain Encapsulation, `Result<T>` & Edge Clock Skew)**: Why did we mark all constructors `private` and all properties `private set` across our 6 entities (using factory methods like `License.Create` / `LicenseSession.Acquire` returning `Result<T>` instead of `public set` + throwing `Exception`s), and why did `TelemetryEvent` pass `ingestedAtUtc` rather than `recordedAtUtc` to `BaseEntity`?
+  - **My Answer**: Dışarıdan kuralsız nesne kurulmasını ve alanların rastgele değiştirilmesini önlemek için `private` kurucu ve `private set` kullandık; `Result<T>` ise proje genelinde standart ve anlaşılır başarı/hata dönüşü sağlar. `ingestedAtUtc` seçilmesinin sebebi sahadaki cihazın saatinin kaymış olabilmesi veya çevrimdışı kalıp veriyi sonradan göndermesidir; kayıt zamanı olarak güvenilir sunucu saati kullanılır.
+- **Q08 (PostgreSQL `xmin` Optimistic Concurrency & DB `CHECK` Safety Nets)**: Explain how mapping `License.Version` (`uint`) with `.IsRowVersion()` uses PostgreSQL's hidden `xmin` system column to prevent the 'Lost Update' problem when two admins modify the same license concurrently (`DbUpdateConcurrencyException`), and why we ALSO added `ck_licenses_seats_bounds` (`CHECK`) in PostgreSQL even though `License.TryAcquireSeat()` already checks seat limits in C#.
+  - **My Answer**: `xmin` satır versiyonunu kontrol eder; ilk işlem kaydı güncellediğinde `xmin` değiştiği için aynı kaydı eski `xmin` ile güncellemeye çalışan ikinci işlem `DbUpdateConcurrencyException` alır ve veri ezilmez. PostgreSQL'deki `CHECK` kısıtı ise C# kodunda eşzamanlı istek yarışı veya ham SQL hatası yaşansa bile kota sınırının DB seviyesinde aşılmasını kesin olarak önler.
+- **Q09 (Partial Unique Index `WHERE "Status" = 'Active'` & String Enums)**: In `LicenseSessionConfiguration`, why would a standard `UNIQUE ("TenantId", "LicenseId", "DeviceId")` index break real-world device usage the second time a device reconnects, how does adding `.HasFilter("\"Status\" = 'Active'")` solve both correctness and sweeper index size, and why did we store enums via `HasConversion<string>()` instead of default integers?
+  - **My Answer**: Kapanmış eski oturumlar tabloda geçmiş kaydı olarak kaldığı için filtresiz `UNIQUE` indeks cihazın daha sonra tekrar oturum açmasını engellerdi. `Status = 'Active'` parsiyel indeksi yalnızca aktif satırları kapsayarak hem yeniden bağlanmaya izin verir hem de indeks boyutunu küçültür. Enum'ları metin olarak tutmak ise veritabanında okunabilirliği artırır.
 
 ### Day 04 — API Pipeline, Custom CQRS Dispatcher, Validation & Logging (Q10–Q12)
 *Pending Day 04 completion (`"Gün 4'ü kapat"`).*

@@ -29,6 +29,13 @@ dotnet_diagnostic.CA1311.severity = error
 dotnet_diagnostic.CA2007.severity = none
 dotnet_diagnostic.CA2016.severity = error
 
+# Pure C# solution — disable VB.NET keyword collision warnings (e.g., Error, Shared)
+dotnet_diagnostic.CA1716.severity = none
+
 [tests/**/*.cs]
 # Allow descriptive underscore naming in xUnit test methods (Method_State_ExpectedBehavior)
 dotnet_diagnostic.CA1707.severity = none
+
+[src/Sentinel.Infrastructure/Persistence/Migrations/*.cs]
+# EF Core scaffolded migration files are tool-generated
+generated_code = true

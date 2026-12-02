@@ -6,11 +6,18 @@
 
   <!--
     OSS License Governance (ADR-0001):
-    Every package pinned below is strictly OSI-approved open source (MIT / Apache-2.0 / BSD).
+    Every package pinned below is strictly OSI-approved open source (MIT / Apache-2.0 / BSD / PostgreSQL).
     Commercial/dual-encumbered versions (MediatR 12.5+, FluentAssertions 8+, MassTransit 9+) are forbidden.
   -->
   <ItemGroup Label="ASP.NET Core &amp; OpenAPI (MIT)">
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Persistence — EF Core 10 &amp; Npgsql (MIT / PostgreSQL)">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.15" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
   </ItemGroup>
 
   <ItemGroup Label="Testing &amp; Assertions (Apache-2.0 / BSD / MIT)">
