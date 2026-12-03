@@ -1,7 +1,7 @@
 # SentinelLicense — Enterprise .NET & Distributed Systems Interview Bank (90 Q&As)
 
 > **Purpose**: Accumulate 3 production-grounded Senior/Staff .NET & Distributed Systems interview questions per working day (`30 Days × 3 = 90 Q&As`), anchored directly to architectural trade-offs built and verified in **SentinelLicense**.  
-> **Completion**: `9 / 90 Questions Logged` | `9 / 90 Answered`
+> **Completion**: `12 / 90 Questions Logged` | `12 / 90 Answered`
 
 ---
 
@@ -9,7 +9,7 @@
 
 | Week | Focus Domain | Target Questions | Logged | Answered |
 | :---: | :--- | :---: | :---: | :---: |
-| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `9 / 15` | `9 / 15` |
+| **Week 1** | Clean Architecture, Modular Monolith, UUIDv7, EF Core 10 Internals, CQRS Pipelines & RFC 7807 | Q01 – Q15 (Days 01–05) | `12 / 15` | `12 / 15` |
 | **Week 2** | JWT & Refresh Rotation, Multi-Tenant Isolation, Custom Auth Handlers, SQL Concurrency & Dapper | Q16 – Q30 (Days 06–10) | `0 / 15` | `0 / 15` |
 | **Week 3** | Redis Cache-Aside, Rate Limiting, RabbitMQ/MassTransit, Transactional Outbox, Idempotency & Background Workers | Q31 – Q45 (Days 11–15) | `0 / 15` | `0 / 15` |
 | **Week 4** | SignalR Scale-Out (Redis Backplane), High-Concurrency `Task` Simulation, Real-Time Web UX & E2E Stability | Q46 – Q60 (Days 16–20) | `0 / 15` | `0 / 15` |
@@ -48,7 +48,13 @@
   - **My Answer**: Kapanmış eski oturumlar tabloda geçmiş kaydı olarak kaldığı için filtresiz `UNIQUE` indeks cihazın daha sonra tekrar oturum açmasını engellerdi. `Status = 'Active'` parsiyel indeksi yalnızca aktif satırları kapsayarak hem yeniden bağlanmaya izin verir hem de indeks boyutunu küçültür. Enum'ları metin olarak tutmak ise veritabanında okunabilirliği artırır.
 
 ### Day 04 — API Pipeline, Custom CQRS Dispatcher, Validation & Logging (Q10–Q12)
-*Pending Day 04 completion (`"Gün 4'ü kapat"`).*
+
+- **Q10 (Custom CQRS Pipeline & Validation Short-Circuiting)**: Explain the exact execution order when a command passes through our `RequestDispatcher` (`LoggingPipelineBehavior` → `ValidationPipelineBehavior` → `RequestHandler`). What happens when `FluentValidation` catches an invalid payload, why is short-circuiting before the handler critical for PostgreSQL under load, and why did we build a custom dispatcher instead of installing MediatR v12.5+/v13+?
+  - **My Answer**: İstek `LoggingPipelineBehavior -> ValidationPipelineBehavior -> Handler` sırasıyla çalışır. `FluentValidation` geçersiz veriyi veritabanına hiç sokmadan kısa devre yaparak gereksiz DB sorgularını önler. MediatR `v12.5+` ücretli olduğu için eski sürüme bağlı kalmak yerine kendi hafif yönlendiricimizi yazdık.
+- **Q11 (Dual Error Strategy — `Result<T>` vs `GlobalExceptionHandler` & RFC 7807 Security)**: Why do we use `Result<T>` (`ResultProblemDetailsExtensions`) for expected business/validation failures AND `GlobalExceptionHandler` (`IExceptionHandler`) for unexpected exceptions, yet map BOTH to RFC 7807 `ProblemDetails`? And when a `500 Internal Server Error` occurs, why must the HTTP JSON hide `exception.Message` / stack traces while logging the full exception with `TraceId` to Seq?
+  - **My Answer**: Beklenen iş hatalarında pahalı `Exception` fırlatmak yerine `Result<T>` döneriz; beklenmeyen altyapı çökmeleri içinse `GlobalExceptionHandler` son kalkan olarak devreye girer ve ikisi de istemciye standart RFC 7807 `ProblemDetails` döner. `500` hatalarında iç sistem detaylarının kullanıcıya/saldırgana sızmaması için mesaj gizlenir, tam hata detayı `TraceId` ile Seq'e loglanır.
+- **Q12 (Middleware Ordering, `CorrelationId` & Structured Logging in Seq)**: In `Program.cs`, why did we place `CorrelationIdMiddleware` as the outermost middleware before `UseSerilogRequestLogging()` and `UseExceptionHandler()`, and how does `LogContext.PushProperty("CorrelationId", ...)` solve debugging when 100 devices send concurrent HTTP requests compared to traditional plain-text log files?
+  - **My Answer**: Tüm loglarda ve `500` hata kalkanında bu kimliğe ihtiyaç duyulduğu için `CorrelationId` en dış katmanda atanır. 100 cihaz aynı anda istek attığında düz metin loglarda satırlar birbirine karışır; Seq ise logları yapısal JSON alanları olarak indekslediği ve görsel filtreleme sunduğu için tek bir isteğin izi `CorrelationId` ile anında bulunur.
 
 ### Day 05 — First Vertical Slice & Week 1 Review (Q13–Q15)
 *Pending Day 05 completion (`"Gün 5'i kapat"`).*

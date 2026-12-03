@@ -9,8 +9,18 @@
     Every package pinned below is strictly OSI-approved open source (MIT / Apache-2.0 / BSD / PostgreSQL).
     Commercial/dual-encumbered versions (MediatR 12.5+, FluentAssertions 8+, MassTransit 9+) are forbidden.
   -->
-  <ItemGroup Label="ASP.NET Core &amp; OpenAPI (MIT)">
+  <ItemGroup Label="Application &amp; Validation (MIT / Apache-2.0)">
+    <PackageVersion Include="FluentValidation" Version="12.2.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="ASP.NET Core, OpenAPI, Scalar &amp; Serilog (MIT / Apache-2.0)">
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.4.1" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Seq" Version="9.2.0" />
   </ItemGroup>
 
   <ItemGroup Label="Persistence — EF Core 10 &amp; Npgsql (MIT / PostgreSQL)">

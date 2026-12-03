@@ -11,12 +11,19 @@ public enum ErrorKind
     Unprocessable = 6
 }
 
-public sealed record Error(string Code, string Message, ErrorKind Kind)
+public sealed record Error(
+    string Code,
+    string Message,
+    ErrorKind Kind,
+    IReadOnlyDictionary<string, string[]>? ValidationErrors = null)
 {
     public static readonly Error None = new(string.Empty, string.Empty, ErrorKind.None);
 
-    public static Error Validation(string code, string message) =>
-        new(code, message, ErrorKind.Validation);
+    public static Error Validation(
+        string code,
+        string message,
+        IReadOnlyDictionary<string, string[]>? validationErrors = null) =>
+        new(code, message, ErrorKind.Validation, validationErrors);
 
     public static Error Unauthorized(string code, string message) =>
         new(code, message, ErrorKind.Unauthorized);

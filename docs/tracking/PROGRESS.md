@@ -7,11 +7,11 @@
 
 ## Overall Completion
 
-`[███░░░░░░░░░░░░░░░░░░░░░░░░░░░] 3/30 Days (10.0%)`
+`[████░░░░░░░░░░░░░░░░░░░░░░░░░░] 4/30 Days (13.3%)`
 
-- **Current Phase**: Day 03 Completed — Ready for Day 04 (API Pipeline, Custom CQRS Dispatcher, Validation & Logging)
+- **Current Phase**: Day 04 Completed — Ready for Day 05 (First Vertical Slice: Tenant & License Management + W1 Review)
 - **Active Release Target**: `v0.1.0` (Week 1)
-- **Last Updated**: 2026-12-02
+- **Last Updated**: 2026-12-03
 
 ---
 
@@ -35,7 +35,7 @@
 | 01 | W1 | System Design, Domain Model & Environment Verification | ✅ | 2026-12-02 | `docs/SYSTEM_DESIGN.md` & `ADR-0001` | [DAY-01-REPORT.md](./daily/DAY-01-REPORT.md) |
 | 02 | W1 | Clean Architecture Skeleton & Docker Infrastructure | ✅ | 2026-12-02 | `SentinelLicense.sln`, CPM props & healthy `docker-compose.yml` | [DAY-02-REPORT.md](./daily/DAY-02-REPORT.md) |
 | 03 | W1 | Domain Entities, EF Core 10 & Migration Strategy | ✅ | 2026-12-02 | 6 UUIDv7 entities, `xmin` concurrency, composite indexes & `InitialCreate` | [DAY-03-REPORT.md](./daily/DAY-03-REPORT.md) |
-| 04 | W1 | API Pipeline, Custom CQRS Dispatcher, Validation & Logging | ⬜ | — | License-free CQRS pipeline, RFC 7807 `ProblemDetails`, Serilog + Seq + Scalar | — |
+| 04 | W1 | API Pipeline, Custom CQRS Dispatcher, Validation & Logging | ✅ | 2026-12-03 | License-free CQRS pipeline, RFC 7807 `ProblemDetails`, Serilog + Seq + Scalar | [DAY-04-REPORT.md](./daily/DAY-04-REPORT.md) |
 | 05 | W1 | First Vertical Slice (Tenant & License Management) & W1 Review | ⬜ | — | `/api/v1/tenants` & `/api/v1/licenses`, crypto keygen, `v0.1.0` tag | — |
 | 06 | W2 | JWT Authentication, Refresh Token Rotation & RBAC | ⬜ | — | `/api/v1/auth/*`, 15m JWT, refresh reuse detection & RBAC policies | — |
 | 07 | W2 | Multi-Tenancy Isolation (Global Query Filters) | ⬜ | — | `ITenantContext`, EF Global Query Filters, write guards & `ADR-0002` | — |
@@ -71,4 +71,5 @@
 | :---: | :---: | :---: | :--- |
 | 01 | 2026-12-02 | `a6e9f5d` | `docs: initial system design and ADR-0001` |
 | 02 | 2026-12-02 | `3d086f7` | `chore: scaffold clean architecture solution and docker infrastructure` |
-| 03 | 2026-12-02 | *Pending commit* | `feat(persistence): implement domain entities, EF Core 10 schema, and InitialCreate migration` |
+| 03 | 2026-12-02 | `270f882` | `feat(persistence): implement domain entities, EF Core 10 schema, and InitialCreate migration` |
+| 04 | 2026-12-03 | *Pending commit* | `feat(api): add custom CQRS pipeline, RFC 7807 ProblemDetails, Serilog/Seq, and Scalar` |

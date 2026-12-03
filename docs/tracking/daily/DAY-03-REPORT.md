@@ -6,7 +6,7 @@
 | **Day Number** | `Day 03 / 30` (`Week 1`) |
 | **Hours Spent** | `5.5 hrs` |
 | **Milestone / Tag** | `—` *(Target: `v0.1.0` on Day 05)* |
-| **Commit** | *Pending commit* — `feat(persistence): implement domain entities, EF Core 10 schema, and InitialCreate migration` |
+| **Commit** | `270f882` — `feat(persistence): implement domain entities, EF Core 10 schema, and InitialCreate migration` |
 
 ---
 

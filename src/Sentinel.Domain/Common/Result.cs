@@ -1,6 +1,11 @@
 namespace Sentinel.Domain.Common;
 
-public class Result
+public interface IResultFactory<out TSelf>
+{
+    static abstract TSelf CreateFailure(Error error);
+}
+
+public class Result : IResultFactory<Result>
 {
     protected Result(bool isSuccess, Error error)
     {
@@ -33,9 +38,11 @@ public class Result
     public static Result<TValue> Success<TValue>(TValue value) => new(value, true, Error.None);
 
     public static Result<TValue> Failure<TValue>(Error error) => new(default, false, error);
+
+    static Result IResultFactory<Result>.CreateFailure(Error error) => Failure(error);
 }
 
-public sealed class Result<TValue> : Result
+public sealed class Result<TValue> : Result, IResultFactory<Result<TValue>>
 {
     private readonly TValue? _value;
 
@@ -48,4 +55,7 @@ public sealed class Result<TValue> : Result
     public TValue Value => IsSuccess
         ? _value!
         : throw new InvalidOperationException($"Cannot access Value of failed result '{Error.Code}'.");
+
+    static Result<TValue> IResultFactory<Result<TValue>>.CreateFailure(Error error) =>
+        Failure<TValue>(error);
 }
